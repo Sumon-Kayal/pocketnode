@@ -77,8 +77,11 @@ instructions, and test procedures.
 scripts, specifications, build instructions, design data, and other
 materials reasonably required to modify, build, assemble, test, install,
 or manufacture the covered version, excluding items that can be
-regenerated automatically and excluding independent tools not part of
-the Covered Work.
+regenerated automatically, independent tools not part of the Covered
+Work, and independent Third-Party Material that You have no legal right
+to provide under this License. For that material, Sections 3 and 6
+require lawful dependency information rather than relicensing or
+unauthorised disclosure.
 
 **1.8 "Modification"** means an alteration, adaptation, improvement,
 translation, redesign, or other change to a Covered Work that creates a
@@ -219,9 +222,15 @@ needed to modify the Covered Work.
 
 The Corresponding Source must identify known build or manufacturing
 steps and known dependencies necessary to reproduce the covered version.
-This requirement does not oblige a Licensor to disclose unrelated
-confidential information or material that the Licensor has no legal
-right to disclose; instead, such exclusions must be clearly identified.
+This requirement does not oblige You to disclose unrelated confidential
+information or independent Third-Party Material that You cannot lawfully
+provide under this License. Identify each such excluded dependency, its
+applicable terms, version, lawful means of obtaining it if available,
+and the build or manufacturing steps and interfaces needed to use it,
+to the extent lawfully disclosable. Provide all covered Corresponding
+Source that You are required to license under this License. This
+exclusion cannot be used to withhold covered modifications or to
+authorise an otherwise impermissible combined distribution.
 
 ## 4. Copyleft for covered derivatives
 
@@ -246,7 +255,10 @@ Covered Work, You must promptly submit the Modification and its
 Corresponding Source to the Upstream Project. The submission must
 contain enough information for the project to review, reproduce, test,
 and use the change, to the extent reasonably applicable to the type of
-work.
+work. Sections 5.4 and 8 govern unavailable upstream channels and
+security-sensitive submissions. Under Section 8, notify upstream
+privately where possible and defer full public submission only for the
+permitted coordinated-disclosure period.
 
 **5.2 Scope across the Technology Stack.** This obligation applies to
 covered modifications to any part of the Technology Stack, including
@@ -263,8 +275,11 @@ Project rejects a contribution, does not respond within 60 days after a
 complete submission, is abandoned, or is unavailable, You must publish
 the Modification and its Corresponding Source in a publicly accessible
 repository or archive under this License, together with a notice
-describing the submission attempt and its outcome. If disclosure would
-create a credible and immediate security risk, Section 8 applies.
+describing the submission attempt and its outcome. If the Upstream
+Project is abandoned or unavailable, publication after a documented
+reasonable attempt to submit satisfies the submission duty in Section
+5.1. If disclosure would create a credible and immediate security risk,
+Section 8 applies.
 
 **5.5 Contributor rights.** You retain the copyright and other rights
 You hold in Your Modification. By submitting it, You grant the Upstream
@@ -294,7 +309,12 @@ Before distributing a combined product, You must:
     this License when it is not; and
 4.  where a component's terms prevent compliance with this License,
     obtain permission, replace the component, separate it where legally
-    and technically appropriate, or clearly document the limitation.
+    and technically appropriate. If independent Third-Party Material
+    qualifies for the exclusion in Sections 1.7 and 3, document the
+    limitation and provide the dependency information required by
+    Section 3. Documentation alone does not permit distribution that
+    violates a third-party licence or the remaining terms of this
+    License.
 
 A project may describe the product as "IGPL-covered" only for the
 materials actually covered by this License. The project should include a
@@ -326,12 +346,16 @@ risk, such as a remotely exploitable vulnerability in a widely deployed
 system.
 
 The contributor must notify the Upstream Project through a reasonable
-private channel where one exists, provide enough information to enable
-remediation, and make the Modification public under this License once
-the risk has been mitigated or after a reasonable coordinated-disclosure
-period. If the Upstream Project is unavailable, the contributor may work
-with a responsible disclosure coordinator or publish after a reasonable
-period.
+private channel where one exists and provide enough information to
+enable remediation. If no safe private upstream channel exists, the
+contributor must make a reasonable documented attempt to contact
+upstream without exposing the vulnerability and may work with a
+responsible disclosure coordinator. Notwithstanding Sections 3, 5.1 and
+5.4, the contributor may defer public submission and publication of
+security-sensitive material for the reasonable coordinated-disclosure
+period. Once the risk is mitigated or that period ends, the contributor
+must fulfil the applicable submission and publication obligations under
+Sections 3 and 5, subject to lawful disclosure restrictions below.
 
 This section is not permission to conceal changes indefinitely for
 commercial advantage. It does not override legal duties concerning

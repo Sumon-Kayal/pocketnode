@@ -24,6 +24,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,7 +50,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         exempt = batteryExempt(this)
-        setContent { PocketNode(exempt) }
+        setContent { PocketNode(exempt, window) }
     }
     override fun onResume() { super.onResume(); exempt = batteryExempt(this) }
 }
@@ -68,12 +70,18 @@ private fun readHealth(context: android.content.Context, startedAt: Long): Healt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PocketNode(exempt: Boolean) {
+private fun PocketNode(exempt: Boolean, window: android.view.Window) {
     val context = LocalContext.current
     val preferences = remember { context.getSharedPreferences("ui", 0) }
     var theme by remember { mutableStateOf(preferences.getString("theme", "System") ?: "System") }
     var dynamic by remember { mutableStateOf(preferences.getBoolean("dynamic", true)) }
     val dark = theme == "Dark" || (theme == "System" && isSystemInDarkTheme())
+    SideEffect {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
+    }
     val colors = if (dynamic && Build.VERSION.SDK_INT >= 31) {
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else if (dark) darkColorScheme(primary = Color(0xFF94D5BD), primaryContainer = Color(0xFF234C3E))
@@ -84,7 +92,7 @@ private fun PocketNode(exempt: Boolean) {
         var initError by remember { mutableStateOf<String?>(null) }
         var retry by remember { mutableIntStateOf(0) }
         val status by NodeState.status.collectAsStateWithLifecycle()
-        var port by remember { mutableStateOf(preferences.getInt("port", 1999).toString()) }
+        var port by rememberSaveable { mutableStateOf(preferences.getInt("port", 1999).toString()) }
         var health by remember { mutableStateOf(Health()) }
         val snack = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()

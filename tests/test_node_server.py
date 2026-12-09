@@ -35,16 +35,26 @@ class ServerTest(unittest.TestCase):
         finally:
             conn.close()
 
-    def test_index(self): self.assertEqual(self.request('/'), (200, b'hello'))
-    def test_asset(self): self.assertEqual(self.request('/style.css'), (200, b'body {}'))
-    def test_head(self): self.assertEqual(self.request('/', 'HEAD'), (200, b''))
-    def test_missing(self): self.assertEqual(self.request('/missing')[0], 404)
-    def test_traversal(self): self.assertEqual(self.request('/%2e%2e/private.txt')[0], 404)
-    def test_symlink_escape(self): self.assertEqual(self.request('/escape.txt')[0], 404)
-    def test_hidden(self): self.assertEqual(self.request('/.secret')[0], 404)
-    def test_no_listing(self): self.assertEqual(self.request('/empty/')[0], 404)
-    def test_host(self): self.assertEqual(self.request('/', host='untrusted.example')[0], 403)
-    def test_post(self): self.assertEqual(self.request('/', 'POST')[0], 501)
+    def test_index(self):
+        self.assertEqual(self.request('/'), (200, b'hello'))
+    def test_asset(self):
+        self.assertEqual(self.request('/style.css'), (200, b'body {}'))
+    def test_head(self):
+        self.assertEqual(self.request('/', 'HEAD'), (200, b''))
+    def test_missing(self):
+        self.assertEqual(self.request('/missing')[0], 404)
+    def test_traversal(self):
+        self.assertEqual(self.request('/%2e%2e/private.txt')[0], 404)
+    def test_symlink_escape(self):
+        self.assertEqual(self.request('/escape.txt')[0], 404)
+    def test_hidden(self):
+        self.assertEqual(self.request('/.secret')[0], 404)
+    def test_no_listing(self):
+        self.assertEqual(self.request('/empty/')[0], 404)
+    def test_host(self):
+        self.assertEqual(self.request('/', host='untrusted.example')[0], 403)
+    def test_post(self):
+        self.assertEqual(self.request('/', 'POST')[0], 501)
     def test_restart(self):
         node_server.stop()
         node_server.start(str(self.www), self.port)
@@ -53,16 +63,30 @@ class ServerTest(unittest.TestCase):
         with socket.create_connection(('127.0.0.1', self.port), timeout=3) as client:
             client.sendall(b'GET / HTTP/1.0\r\n')
             import time
-            time.sleep(0.1)
+            server = node_server._server
+            deadline = time.monotonic() + 2
+            while True:
+                with server.clients_lock:
+                    accepted = bool(server.clients)
+                if accepted or time.monotonic() >= deadline:
+                    break
+                time.sleep(0.01)
+            self.assertTrue(accepted, "Server did not accept the client")
             node_server.stop()
-            self.assertEqual(client.recv(1), b'')
+            try:
+                self.assertEqual(client.recv(1), b'')
+            except ConnectionResetError:
+                pass  # A TCP reset is also a valid disconnection.
     def test_occupied_port(self):
         node_server.stop()
         with socket.socket() as occupied:
             occupied.bind(('127.0.0.1', self.port))
             occupied.listen()
-            with self.assertRaises(OSError): node_server.start(str(self.www), self.port)
+            with self.assertRaises(OSError):
+                node_server.start(str(self.www), self.port)
     def test_double_start(self):
-        with self.assertRaises(RuntimeError): node_server.start(str(self.www), self.port)
+        with self.assertRaises(RuntimeError):
+            node_server.start(str(self.www), self.port)
 
-if __name__ == '__main__': unittest.main()
+if __name__ == '__main__':
+    unittest.main()

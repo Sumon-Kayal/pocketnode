@@ -5,6 +5,8 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import java.io.File
 import java.nio.file.Files
+import java.nio.file.FileAlreadyExistsException
+import java.nio.file.StandardOpenOption
 import java.nio.file.StandardCopyOption
 import java.nio.file.AtomicMoveNotSupportedException
 
@@ -16,10 +18,16 @@ object Workspace {
         val root = root(context)
         (folders + "projects/www").forEach { name ->
             val dir = File(root, name)
-            check(dir.isDirectory || dir.mkdirs()) { "Cannot create $name" }
+            Files.createDirectories(dir.toPath())
         }
         val index = File(website(context), "index.html")
-        if (!index.exists()) index.writeText("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PocketNode</title><h1>PocketNode is online</h1><p>Your local Python HTTP server is ready.</p></html>""")
+        try {
+            Files.newBufferedWriter(index.toPath(), StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use {
+                it.write("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PocketNode</title><h1>PocketNode is online</h1><p>Your local Python HTTP server is ready.</p></html>""")
+            }
+        } catch (_: FileAlreadyExistsException) {
+            check(index.isFile) { "Website index is not a file" }
+        }
     }
     fun importWebsiteFile(context: Context, uri: Uri): String {
         val resolver = context.contentResolver

@@ -34,6 +34,8 @@ class NodeService : Service() {
         private const val CHANNEL = "hosting"
         private const val ID = 100
         private val executor = Executors.newSingleThreadExecutor()
+        // Accessed only on the main thread; prevents stale completions overwriting a new instance.
+        private var activeInstance: NodeService? = null
         fun start(context: Context, port: Int) = ContextCompat.startForegroundService(context, Intent(context, NodeService::class.java).setAction(START).putExtra("port", port))
         fun stop(context: Context) { context.startService(Intent(context, NodeService::class.java).setAction(STOP)) }
     }
@@ -53,16 +55,28 @@ class NodeService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
     override fun onCreate() {
         super.onCreate()
+        activeInstance = this
         requireNotNull(getSystemService(NotificationManager::class.java)).createNotificationChannel(NotificationChannel(CHANNEL, "Server hosting", NotificationManager.IMPORTANCE_LOW))
     }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == STOP) { requestStop("Stopped by user"); return START_NOT_STICKY }
-        if (intent?.action != START || started || stopping) { if (!started) stopSelf(); return START_NOT_STICKY }
-        started = true
-        port = intent.getIntExtra("port", 1999)
-        val notification = notification("Starting Python server")
+        if (intent?.action != START) {
+            if (!started && !stopping) stopSelf()
+            return START_NOT_STICKY
+        }
+        // Every START delivered by startForegroundService must promote the service.
+        // Do not interrupt an in-flight shutdown or initialize a second runtime.
+        val message = when {
+            stopping -> "Stopping Python server"
+            started && NodeState.status.value.running -> "Python · 127.0.0.1:$port"
+            else -> "Starting Python server"
+        }
+        val notification = notification(message)
         if (Build.VERSION.SDK_INT >= 34) startForeground(ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else startForeground(ID, notification)
+        if (started || stopping) return START_NOT_STICKY
+        started = true
+        port = intent.getIntExtra("port", 1999)
         if (!batteryExempt(this) || port !in 1024..65535) { requestStop("Battery exemption or valid port required"); return START_NOT_STICKY }
         NodeState.mutable.value = NodeState.Status("Starting", port, "Initializing Python")
         wake = requireNotNull(getSystemService(PowerManager::class.java)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PocketNode:Hosting").apply { setReferenceCounted(false); acquire() }
@@ -87,11 +101,18 @@ class NodeService : Service() {
         if (stopping || destroyed) return
         stopping = true
         NodeState.mutable.value = NodeState.Status("Stopping", port, reason)
+        main.removeCallbacks(checkExemption)
+        finishStop(reason, failed)
+    }
+    private fun finishStop(reason: String, failed: Boolean = false) {
         executor.execute {
             val result = runCatching { if (Python.isStarted()) Python.getInstance().getModule("node_server").callAttr("stop") }
             main.post {
-                if (!destroyed) {
+                if (activeInstance === this) {
                     NodeState.mutable.value = NodeState.Status(if (failed || result.isFailure) "Error" else "Stopped", port, result.exceptionOrNull()?.message ?: reason)
+                    if (destroyed) activeInstance = null
+                }
+                if (!destroyed) {
                     stopForeground(STOP_FOREGROUND_REMOVE)
                     stopSelf()
                 }
@@ -105,12 +126,18 @@ class NodeService : Service() {
     }
     override fun onDestroy() {
         destroyed = true
-        main.removeCallbacksAndMessages(null)
+        // Keep queued stop completion so it can publish a terminal state.
+        main.removeCallbacks(checkExemption)
         if (wake?.isHeld == true) wake?.release()
         wake = null
         if (!stopping) {
-            NodeState.mutable.value = NodeState.Status("Stopped", port, "Service ended")
-            executor.execute { runCatching { if (Python.isStarted()) Python.getInstance().getModule("node_server").callAttr("stop") } }
+            stopping = true
+            if (activeInstance === this) {
+                NodeState.mutable.value = NodeState.Status("Stopping", port, "Service ended")
+            }
+            finishStop("Service ended")
+        } else if (!NodeState.status.value.busy && activeInstance === this) {
+            activeInstance = null
         }
         super.onDestroy()
     }
