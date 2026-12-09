@@ -126,7 +126,9 @@ jobs:
           - Python tests and Android lint completed; APK signature verified.
           - Device testing is still required.
           - A different signing certificate prevents in-place updates. Back up app data before uninstalling.
-          - IGPL 1.0 remains an experimental discussion draft; review licensing and third-party notices before publishing.
+          - Original PocketNode source code is licensed under GPL-3.0-only; third-party components retain their original licences.
+          - Source revision: https://github.com/${GITHUB_REPOSITORY}/tree/${GITHUB_SHA}
+          - Verify Corresponding Source availability and all third-party licence notices before publishing.
           EOF
           gh release create "$tag" test-release/*.apk \
             test-release/SHA256SUMS.txt test-release/signature.txt \

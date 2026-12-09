@@ -7,7 +7,7 @@
   <a href="https://github.com/Sumon-Kayal/pocketnode/releases"><img alt="GitHub releases" src="https://img.shields.io/github/v/release/Sumon-Kayal/pocketnode?include_prereleases"></a>
   <img alt="Android 9–16" src="https://img.shields.io/badge/Android-9%E2%80%9316-3DDC84">
   <img alt="Development status: alpha" src="https://img.shields.io/badge/status-alpha-orange">
-  <a href="LICENSE.md"><img alt="Proposed licence: IGPL 1.0 draft" src="https://img.shields.io/badge/licence-IGPL%201.0%20draft-blue"></a>
+  <a href="LICENSE.md"><img alt="Licence: GPL-3.0-only" src="https://img.shields.io/badge/licence-GPL--3.0--only-blue"></a>
 </p>
 
 <p align="center">
@@ -185,11 +185,13 @@ Please include the affected Android version, device architecture, reproduction s
 
 ## Licence
 
-PocketNode is exploring the **Indian General Public License (IGPL) 1.0 discussion draft**, version 1.0-draft.5. See [LICENSE.md](LICENSE.md).
+PocketNode's original application source code, including project-authored build and test code, is licensed under the **GNU General Public License, version 3 only (GPL-3.0-only)**. See [LICENSE.md](LICENSE.md) for the complete, unmodified licence text.
 
-The proposed terms permit commercial use, genuine paid hosting and physical products, prohibit unauthorised paid redistribution of covered APKs and source, and require free Corresponding Source and upstream submission for conveyed modifications and modified external hosted services, including covered production backends operated through intermediaries. Purely internal modifications remain exempt, subject to the corporate and contractor boundaries in the draft. Upstream acceptance is not required. Separate commercial permissions require authority from the relevant rights holders; an ordinary contribution does not grant proprietary relicensing rights.
+Third-party libraries, runtimes, dependencies and other independently licensed material retain their respective copyright notices and original licence terms. This project does not relicense those components. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the preliminary dependency licence inventory.
 
-IGPL is an experimental source-available draft, not an OSI-approved or legally reviewed licence. A final reviewed text, rights-holder consent and third-party compatibility audit are required before production adoption or public release. This README does not grant a final production licence. Third-party components retain their respective licences.
+Distribution of a combined application must satisfy GPLv3 where applicable, including the Corresponding Source requirements, as well as all applicable third-party licence and notice requirements. These statements do not create a linking exception or waive any third-party obligations.
+
+Commercial use and redistribution, including selling copies, are permitted subject to GPLv3. Contributions upstream are welcome but are not a condition added to the GPL. Purely private modifications do not have to be published merely because they are made.
 
 ## Acknowledgements
 
