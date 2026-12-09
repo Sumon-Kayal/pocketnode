@@ -20,10 +20,7 @@ class ServerTest(unittest.TestCase):
         (root / 'private.txt').write_text('private')
         (self.www / 'escape.txt').symlink_to(root / 'private.txt')
         (self.www / 'empty').mkdir()
-        with socket.socket() as s:
-            s.bind(('127.0.0.1', 0))
-            self.port = s.getsockname()[1]
-        node_server.start(str(self.www), self.port)
+        self.port = node_server.start(str(self.www), 0, allow_ephemeral=True)
         self.addCleanup(node_server.stop)
 
     def request(self, path, method='GET', host=None):
@@ -80,10 +77,15 @@ class ServerTest(unittest.TestCase):
     def test_occupied_port(self):
         node_server.stop()
         with socket.socket() as occupied:
-            occupied.bind(('127.0.0.1', self.port))
+            occupied.bind(('127.0.0.1', 0))
             occupied.listen()
             with self.assertRaises(OSError):
-                node_server.start(str(self.www), self.port)
+                node_server.start(str(self.www), occupied.getsockname()[1])
+    def test_ephemeral_requires_opt_in(self):
+        node_server.stop()
+        with self.assertRaises(ValueError):
+            node_server.start(str(self.www), 0)
+
     def test_double_start(self):
         with self.assertRaises(RuntimeError):
             node_server.start(str(self.www), self.port)

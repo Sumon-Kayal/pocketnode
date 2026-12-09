@@ -51,7 +51,7 @@ No root, Termux or Shizuku is required. The application manages its own runtime 
 Test APKs will be available from [GitHub Actions](https://github.com/Sumon-Kayal/pocketnode/actions) and, when approved for publication, [GitHub Releases](https://github.com/Sumon-Kayal/pocketnode/releases).
 
 1. Download the APK from an approved test release or workflow artifact.
-2. Verify the APK checksum against the included SHA256SUMS.txt.
+2. For a Test Release bundle or release that includes SHA256SUMS.txt, verify the APK against that file. Ordinary Android CI artifacts contain only the debug APK and do not include a checksum file.
 3. Allow installation from the selected source in Android settings, then install the APK.
 4. Grant the required battery optimization exemption during setup. On Android 13+, allow notifications for visible hosting controls.
 

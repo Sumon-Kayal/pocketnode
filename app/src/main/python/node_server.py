@@ -60,11 +60,11 @@ class BoundedServer(ThreadingHTTPServer):
                 client.close()
 
 
-def make_server(root, port):
+def make_server(root, port, *, allow_ephemeral=False):
     root = Path(root).resolve(strict=True)
     if not root.is_dir():
         raise ValueError('Website directory is unavailable')
-    if not 1024 <= port <= 65535:
+    if not (1024 <= port <= 65535 or (allow_ephemeral and port == 0)):
         raise ValueError('Port must be between 1024 and 65535')
 
     class Handler(BaseHTTPRequestHandler):
@@ -79,7 +79,7 @@ def make_server(root, port):
 
         def serve_file(self, body):
             if self.headers.get('Host', '').lower() not in {
-                f'127.0.0.1:{port}', f'localhost:{port}',
+                f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}',
             }:
                 self.send_error(403, 'Invalid host')
                 return
@@ -120,12 +120,13 @@ _thread = None
 _lock = threading.Lock()
 
 
-def start(root, port):
+def start(root, port, *, allow_ephemeral=False):
+    """Start hosting and return the bound port; ephemeral ports require explicit opt-in."""
     global _server, _thread
     with _lock:
         if _server is not None:
             raise RuntimeError('Server already started')
-        server = make_server(root, int(port))
+        server = make_server(root, int(port), allow_ephemeral=allow_ephemeral)
         thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.2}, daemon=True)
         try:
             thread.start()
@@ -133,6 +134,7 @@ def start(root, port):
             server.server_close()
             raise
         _server, _thread = server, thread
+        return server.server_port
 
 
 def stop():
