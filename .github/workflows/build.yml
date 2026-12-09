@@ -13,11 +13,29 @@ jobs:
     name: Build and test Android APK
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event_name == 'pull_request' && format('refs/heads/{0}', github.head_ref) || github.ref }}
+          fetch-depth: 0
+      - name: Verify and check out triggering revision
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          if ! git cat-file -e "${EXPECTED_SHA}^{commit}" 2>/dev/null; then
+            echo "::error::Triggering commit $EXPECTED_SHA is unavailable in fetched history. Check that the commit exists on the selected remote, then start a fresh run."
+            exit 1
+          fi
+          git checkout --detach "$EXPECTED_SHA"
+          actual_sha="$(git rev-parse HEAD)"
+          if [[ "$actual_sha" != "$EXPECTED_SHA" ]]; then
+            echo "::error::Checked-out commit $actual_sha does not match triggering commit $EXPECTED_SHA"
+            exit 1
+          fi
+          echo "Verified revision: $actual_sha"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
