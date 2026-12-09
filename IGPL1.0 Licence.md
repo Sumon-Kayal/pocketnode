@@ -4,7 +4,7 @@
 
 | Document information | Details |
 | --- | --- |
-| Version | 1.0-draft.3 |
+| Version | 1.0-draft.4 |
 | Status | Experimental discussion draft — not effective for production adoption |
 | Classification | Source-available reciprocal licence; not OSI-approved |
 | Scope | Software, firmware, hardware designs, engineering and manufacturing materials |
@@ -44,7 +44,7 @@ The operative sections below control over this statement of purpose.
 
 ## 1. Definitions
 
-**1.1. License.** The Indian General Public License, version 1.0-draft.3, as set out in this document.
+**1.1. License.** The Indian General Public License, version 1.0-draft.4, as set out in this document.
 
 **1.2. Licensor.** A person or legal entity that owns or controls relevant rights and expressly grants those rights in identified material under this License.
 
@@ -66,7 +66,7 @@ The operative sections below control over this statement of purpose.
 
 **1.11. Convey.** To distribute, transfer, publish, supply, sell or otherwise make a copy or physical implementation of a Covered Work available to another legal person, subject to the limited internal-agency arrangement in Section 7. Remote interaction without transfer of a copy is separately addressed in Section 6.
 
-**1.12. External Hosted Service.** A service that makes a Covered Work's substantive functionality available to a person outside Your legal entity through a network, API, application, remote interface, proxy, white-label service or comparable arrangement. It includes paid and free services, whether access is public, restricted to customers or supplied to business partners. Ordinary use of a Covered Work as a development tool, or publication of independent outputs that do not expose its substantive functionality as a service, is not by itself an External Hosted Service.
+**1.12. External Hosted Service.** A service in which a Covered Work performs a substantive operational function in providing a service to a person outside Your legal entity, directly or through a network, API, application, remote interface, proxy, white-label service, managed service or comparable arrangement. It includes paid and free services, whether access is public, restricted to customers or supplied to business partners. Covered production web hosting, reverse-proxy and inference functionality are included even when the covered runtime is behind an independently written interface or another operator. Ordinary internal development, build, administrative or analytical use, or publication of independently created outputs without ongoing provision of a service through the Covered Work, is not by itself an External Hosted Service.
 
 **1.13. Upstream Project.** The original project or a designated successor contribution channel or archive identified in the applicable licensing notice. A downstream distributor may not substitute its own repository for the designated upstream merely to evade obligations.
 
@@ -96,9 +96,9 @@ Subject to compliance with this License, each Licensor grants You a worldwide, r
 
 The grant extends only to rights the Licensor can lawfully grant. No unrelated intellectual-property rights or rights in independent outputs, user data, trademarks or third-party assets are implied.
 
-### 2.3. Acceptance and mandatory law
+### 2.3. Acceptance, written grant and mandatory law
 
-Exercising rights that require the Licensor's permission is conditional on compliance with the applicable terms. Where applicable law requires written acceptance, signatures or other formalities, the parties must satisfy them. Nothing restricts statutory exceptions, exhausted rights or other rights that cannot lawfully be restricted.
+Exercising rights that require the Licensor's permission is conditional on compliance with the applicable terms. The rights-holder adoption notice must identify the covered work, rights granted, duration, worldwide territorial scope, royalty-free basis and applicable version. To the extent legally permissible, the grant is intended to remain effective for its stated duration notwithstanding non-exercise of a granted right during any particular period. Where applicable law requires a written grant, acceptance, signatures or other formalities, the parties must satisfy them. Nothing restricts statutory exceptions, exhausted rights or other rights that cannot lawfully be restricted.
 
 ## 3. Fair redistribution and commercial use
 
@@ -112,7 +112,7 @@ Without separate written permission under Section 9, You must not engage in Paid
 
 ### 3.3. Indirect monetisation and anti-circumvention
 
-You must not disguise a charge for covered copies or covered licence rights as a mandatory donation, membership, subscription, purchase of credits, paid account, activation charge, bundled purchase, token transaction, referral payment or compulsory advertising gate.
+You must not disguise a charge for covered copies or covered licence rights as a mandatory donation, membership, subscription, purchase of credits, paid account, activation charge, bundled purchase, token transaction, referral payment, compulsory advertising gate or required provision of personal data for commercial exploitation unrelated to delivering the copy. Ordinary network and device costs paid independently of the distributor and necessary security checks do not constitute Paid Redistribution merely because they accompany receipt of a free copy. A distributor must not condition receipt of the covered copy on an unnecessary monetised transaction.
 
 Adding advertising, paid feature unlocks, in-app purchases or equivalent monetisation to a redistributed covered build requires separate permission. Voluntary donations that do not affect access, functionality, updates or rights are permitted.
 
@@ -132,7 +132,7 @@ A device, storage medium, token or bundle used primarily to evade the restrictio
 
 ### 3.6. No extra restrictions on recipients
 
-You may not use an EULA, NDA, DRM, platform requirement, contract or other mechanism to prevent recipients from exercising the rights granted in covered copies, except to the limited extent expressly permitted by Sections 7 and 11. Where a distribution platform prevents compliance, use a lawful compliant distribution method or obtain separate written permission.
+You may not use an EULA, NDA, DRM, platform requirement, contract or other mechanism to prevent recipients from exercising the rights granted in covered copies, except to the limited extent expressly permitted by Sections 4.3, 7 and 11. Where a distribution platform prevents compliance, use a lawful compliant distribution method or obtain separate written permission.
 
 ## 4. Corresponding Source and reproducibility
 
@@ -174,7 +174,7 @@ When You Convey a Modification or operate it through an External Hosted Service,
 
 Submit covered modifications and Corresponding Source to the designated Upstream Project no later than 30 calendar days after the first conveyance or external service deployment of each modified version. Source availability under Sections 4 and 6 is required at the time of the triggering activity; the submission period is not a source-disclosure grace period.
 
-Provide a change summary, affected version, editable changes, build or manufacturing instructions and relevant tests reasonably needed to reproduce and review the improvement. A pull request, patch or other designated contribution format is acceptable. Repeated changes must be submitted for each materially distinct distributed or deployed version. This applies across the covered Technology Stack.
+Provide a change summary, affected version, editable changes, build or manufacturing instructions and relevant tests reasonably needed to reproduce and review the improvement. A pull request, patch or other designated contribution format is acceptable. Submit all covered modifications in every distributed or deployed version; there is no exception solely because an individual change is small. A consolidated submission may cover multiple versions if it identifies every affected version, contains all corresponding changes and meets the deadline for the earliest included version. A previously complete submission need not be duplicated for an unchanged version. This applies across the covered Technology Stack.
 
 ### 5.3. Acceptance is not required
 
@@ -196,7 +196,7 @@ Modifications that remain within Your legal entity, are not conveyed and are not
 
 If You operate a modified Covered Work to provide an External Hosted Service, You must make the actual deployed version's Corresponding Source available under this License, free of charge, from the time the service becomes available, and submit covered changes upstream under Section 5.
 
-This applies whether the service is paid or free, public or private to external customers, and whether functionality is provided directly or through wrappers, APIs, proxies, hosted containers, white-label interfaces or intermediaries. Neither the absence of an APK transfer nor describing the arrangement as hosting excuses these obligations.
+This applies whether the service is paid or free, public or private to external customers, and whether functionality is provided directly or through wrappers, APIs, proxies, hosted containers, white-label interfaces or intermediaries. It includes a covered backend performing substantive hosting or computation for external users, even if those users never directly interact with its interface. Neither the absence of an APK transfer, the use of an independent frontend, nor describing the arrangement as hosting excuses these obligations. Each party exercising covered rights must ensure compliance with its applicable source and submission obligations; a shared compliant source archive and upstream submission may fulfil overlapping duties for the same version.
 
 ### 6.2. Source access for service users
 
@@ -227,7 +227,7 @@ You may provide covered copies to an agent or contractor solely to modify, test 
 3. Requires return or deletion of working copies when the engagement ends, subject to lawful retention and compliance records.
 4. Ensures You obtain sufficient rights in the resulting modifications to fulfil this License if a disclosure event occurs.
 
-You remain responsible for compliance within the arrangement. This exception does not exempt external customer services or delivery of copies for independent use, and cannot be used to shift a commercial distribution operation to an agent.
+You remain responsible for compliance within the arrangement, and must ensure that agents exercising covered rights act within its scope. A principal may not claim internal use when its agent operates a modified Covered Work to provide an External Hosted Service on the principal's behalf. In that situation, Sections 4–6 apply to the external operation; a single complete source disclosure and upstream submission may satisfy overlapping duties for the same version. This exception does not exempt external customer services or delivery of copies for independent use, and cannot be used to shift a commercial distribution operation to an agent.
 
 ### 7.3. Corporate restructuring and transfers
 
@@ -287,9 +287,9 @@ Notify upstream through a safe private channel as soon as reasonably practicable
 
 ### 11.2. Time limits and safeguards
 
-Document the justification, affected version and remediation plan. The deferral ends when the risk is mitigated or 90 calendar days after discovery or the triggering disclosure event, whichever occurs first after the deferral begins. Where continuing disclosure risk genuinely warrants more time, document a specific extension with upstream or an independent coordinator, review it every 30 days, and end it as soon as safe. Indefinite commercial secrecy is not permitted.
+Document the justification, affected version and remediation plan. The deferral ends when the risk is mitigated or 90 calendar days after the first event that would otherwise require public disclosure of the affected material, whichever occurs first. Prior discovery should prompt early private notification; a new build, transfer, deployment or change of operator does not restart this clock for the same undisclosed issue. Where continuing disclosure risk genuinely warrants more time, document a specific, time-limited extension with upstream or an independent coordinator before the deadline, review it at least every 30 days, and end it as soon as safe. If an extension cannot be justified, cease the triggering activity or disclose as required, subject to applicable law. Indefinite commercial secrecy is not permitted.
 
-Once the exception ends, publish and submit the deferred materials promptly, no later than 30 calendar days after the end of the exception. Where disclosure is prohibited by law, follow Section 4.4; cease the triggering activity if lawful compliance is impossible.
+Once the exception ends, make the deferred Corresponding Source available without undue delay and submit the deferred materials upstream as soon as reasonably practicable. Both obligations must be fulfilled no later than 30 calendar days after the end of the exception; this outer deadline does not create an automatic additional period of secrecy. Where disclosure is prohibited by law, follow Section 4.4; cease the triggering activity if lawful compliance is impossible.
 
 ### 11.3. Privacy and confidential material
 
@@ -371,8 +371,8 @@ A grant under a specified version does not automatically extend to later version
 
 For projects considering this draft, use the following notice until a legally reviewed text is expressly adopted:
 
-> This project is exploring the Indian General Public License (IGPL) 1.0, version 1.0-draft.3, an experimental source-available licensing proposal. Publication of this discussion draft is not a final production licence grant. Consult qualified counsel and obtain all necessary rights-holder permissions before adoption or production distribution.
+> This project is exploring the Indian General Public License (IGPL) 1.0, version 1.0-draft.4, an experimental source-available licensing proposal. Publication of this discussion draft is not a final production licence grant. Consult qualified counsel and obtain all necessary rights-holder permissions before adoption or production distribution.
 
 ---
 
-*End of IGPL 1.0 — Draft 3.*
+*End of IGPL 1.0 — Draft 4.*
