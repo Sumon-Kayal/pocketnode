@@ -185,9 +185,9 @@ Please include the affected Android version, device architecture, reproduction s
 
 ## Licence
 
-PocketNode is exploring the **Indian General Public License (IGPL) 1.0 discussion draft**, version 1.0-draft.2. See [IGPL1.0 Licence.md](IGPL1.0%20Licence.md).
+PocketNode is exploring the **Indian General Public License (IGPL) 1.0 discussion draft**, version 1.0-draft.3. See [IGPL1.0 Licence.md](IGPL1.0%20Licence.md).
 
-The proposed terms permit commercial use and genuine paid hosting or support services, prohibit unauthorized paid redistribution of covered APKs and source, require corresponding source availability at no charge upon conveyance, and require upstream submission of distributed modifications. Private modifications are exempt; upstream acceptance is not required.
+The proposed terms permit commercial use, genuine paid hosting and physical products, prohibit unauthorised paid redistribution of covered APKs and source, and require free Corresponding Source and upstream submission for conveyed modifications and modified external hosted services. Purely internal modifications remain exempt, subject to the corporate and contractor boundaries in the draft. Upstream acceptance is not required. Separate commercial permissions require authority from the relevant rights holders; an ordinary contribution does not grant proprietary relicensing rights.
 
 IGPL is an experimental source-available draft, not an OSI-approved or legally reviewed licence. A final reviewed text, rights-holder consent and third-party compatibility audit are required before production adoption or public release. This README does not grant a final production licence. Third-party components retain their respective licences.
 

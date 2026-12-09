@@ -1,469 +1,378 @@
----
-subtitle: Discussion Draft --- Unified Technology Copyleft
-title: Indian General Public License (IGPL) 1.0
----
-
 # Indian General Public License (IGPL) 1.0
 
-**Status:** Experimental discussion draft; not an approved or legally
-reviewed licence\
-**Version:** 1.0-draft.2\
-**Short name:** IGPL\
-**Licensing model:** Source-available technology copyleft with restrictions on
-software resale and redistribution for compensation\
-**Intended scope:** Software, firmware, hardware design files,
-engineering documentation, prototypes, and related manufacturing
-materials
+**Unified Technology Copyleft and Fair Redistribution**
 
-> **Important notice:** This document is a conceptual draft based on a
-> proposed licensing model. It is not legal advice, is not an official
-> Government of India licence, and has not been reviewed for
-> enforceability or compatibility with existing licences. Before
-> real-world use, it requires review by intellectual-property counsel
-> and open-source licensing experts. Do not describe a project as "IGPL
-> 1.0" using this draft as though it were an established or OSI-approved
-> licence.
+| Document information | Details |
+| --- | --- |
+| Version | 1.0-draft.3 |
+| Status | Experimental discussion draft — not effective for production adoption |
+| Classification | Source-available reciprocal licence; not OSI-approved |
+| Scope | Software, firmware, hardware designs, engineering and manufacturing materials |
+| Proposed governing law | India, subject to mandatory applicable law |
+
+> **Important:** This is an experimental private licensing proposal, not a Government of India licence, a version of the GNU GPL, or a legally reviewed instrument. The terms below describe the proposed operative licence if lawfully adopted by a rights holder. Merely publishing this discussion draft does not license a project under it. Obtain qualified intellectual-property and contract-law review before adoption or production distribution.
+
+## Contents
+
+- [0. Purpose](#0-purpose)
+- [1. Definitions](#1-definitions)
+- [2. Grant and acceptance](#2-grant-and-acceptance)
+- [3. Fair redistribution and commercial use](#3-fair-redistribution-and-commercial-use)
+- [4. Corresponding Source and reproducibility](#4-corresponding-source-and-reproducibility)
+- [5. Reciprocity and upstream contribution](#5-reciprocity-and-upstream-contribution)
+- [6. Hosted services and remote interaction](#6-hosted-services-and-remote-interaction)
+- [7. Organisations, contractors and successors](#7-organisations-contractors-and-successors)
+- [8. Third-party materials and independent works](#8-third-party-materials-and-independent-works)
+- [9. Contributor rights and commercial permissions](#9-contributor-rights-and-commercial-permissions)
+- [10. Patent rights](#10-patent-rights)
+- [11. Security, privacy and lawful disclosure](#11-security-privacy-and-lawful-disclosure)
+- [12. Attribution, trademarks and recipient rights](#12-attribution-trademarks-and-recipient-rights)
+- [13. Compliance, termination and remedies](#13-compliance-termination-and-remedies)
+- [14. Warranty, liability and product safety](#14-warranty-liability-and-product-safety)
+- [15. Governing law and interpretation](#15-governing-law-and-interpretation)
+- [16. Adoption and versioning](#16-adoption-and-versioning)
+
+---
 
 ## 0. Purpose
 
-The purpose of IGPL is to protect the freedom to use, study, modify,
-manufacture, and redistribute technology across a product's complete
-design stack. It seeks to apply one reciprocal framework to software and
-firmware, electronic and mechanical designs, prototypes, documentation,
-and manufacturing information.
+IGPL is intended to permit personal, educational, research, government and commercial use of technology, preserve access to its editable source, require covered improvements to be offered back to the originating project, and prohibit unauthorised resale and monetised redistribution of covered software and design materials.
 
-IGPL also aims to ensure that covered improvements are offered back to
-the originating project, so that improvements can benefit the wider
-community rather than remaining isolated in private forks.
+The licence applies a reciprocal framework to covered software, firmware, electronic and mechanical designs, documentation, prototypes and manufacturing information. It permits genuine paid services and physical products, while requiring reciprocity for covered modifications that are conveyed or made available through an external hosted service.
 
-IGPL permits personal and commercial use of Covered Works, including
-operation of paid services and manufacture and sale of genuine physical
-products. It permits free redistribution of original and modified Covered
-Software, but prohibits unauthorized paid or monetized redistribution of
-Covered Software and Covered Design Materials as specified in Section 2A.
-Physical products need not be given away free of charge. These restrictions
-make this a source-available licence, not an open-source licence conforming
-to the Open Source Definition.
+The operative sections below control over this statement of purpose.
 
 ## 1. Definitions
 
-**1.1 "License"** means this Indian General Public License, version
-1.0-draft.2.
-
-**1.2 "Licensor"** means each copyright holder, patent holder, or other
-rights holder who has expressly placed material under this License.
-
-**1.3 "You"** means any individual or legal entity exercising rights
-granted by this License.
-
-**1.4 "Covered Work"** means a work whose rights holder has expressly
-licensed it under this License. A Covered Work may include software,
-firmware, hardware design files, engineering documentation, or a
-combination of these.
-
-**1.5 "Technology Stack"** means the connected set of covered software,
-firmware, electronic designs, mechanical designs, interface
-specifications, prototype files, test materials, and manufacturing
-documentation that together implement a product or system.
-
-**1.6 "Preferred Source"** means the editable form that the relevant
-designer would ordinarily use to modify the Covered Work. Examples
-include human-readable source code, native CAD files, circuit
-schematics, PCB layout files, HDL/FPGA source, editable diagrams,
-parametric models, bills of materials, fabrication files, assembly
-instructions, and test procedures.
-
-**1.7 "Corresponding Source"** means the Preferred Source and the
-scripts, specifications, build instructions, design data, and other
-materials reasonably required to modify, build, assemble, test, install,
-or manufacture the covered version, excluding items that can be
-regenerated automatically, independent tools not part of the Covered
-Work, and independent Third-Party Material that You have no legal right
-to provide under this License. For that material, Sections 3 and 6
-require lawful dependency information rather than relicensing or
-unauthorised disclosure.
-
-**1.8 "Modification"** means an alteration, adaptation, improvement,
-translation, redesign, or other change to a Covered Work that creates a
-derivative work or changes its design, operation, performance,
-construction, or documentation.
-
-**1.9 "Convey"** means distributing, transferring, publishing, selling,
-supplying, or otherwise making a copy or physical implementation of a
-Covered Work available to another party. Mere private possession is not,
-by itself, conveyance.
-
-**1.10 "Upstream Project"** means the original project or its officially
-designated successor repository, contribution system, or public archival
-location identified by the project maintainers or rights holders.
-
-**1.11 "Upstream Contribution"** means a submission of the relevant
-Modification and its Corresponding Source to the Upstream Project, under
-terms that permit the project and the public to use, study, modify, and
-redistribute that contribution consistently with this License.
-
-**1.12 "Third-Party Material"** means material not owned or controlled
-by the Licensor and not independently available under this License.
-
-**1.13 "Covered Software"** means software or firmware within a Covered
-Work, in source, object, executable, installable, or other form, including
-covered derivatives, APKs, modified APKs, repackaged builds, and updates.
-
-**1.14 "Covered Design Materials"** means covered design files and
-engineering or manufacturing documentation, including their editable and
-rendered forms and covered derivatives.
-
-**1.15 "Paid Redistribution"** means Conveying Covered Software or
-Covered Design Materials in exchange for money or other consideration,
-directly or indirectly, or monetizing their distribution through a
-mechanism described in Section 2A. A separately priced, optional genuine
-service or physical product permitted by Section 2A is not Paid
-Redistribution merely because it uses or accompanies a Covered Work.
-
-## 2. Rights granted
-
-Subject to this License, each Licensor grants You a worldwide,
-royalty-free, non-exclusive licence to:
-
-1.  use, run, study, and evaluate the Covered Work;
-2.  copy, modify, adapt, translate, and create derivative works;
-3.  compile, manufacture, assemble, test, and operate products based on
-    the Covered Work;
-4.  distribute original and modified copies, subject to the restrictions
-    on Paid Redistribution in Section 2A;
-5.  use Covered Works commercially and sell, lease, supply, or otherwise
-    commercially exploit genuine physical products and services as
-    permitted by Section 2A; and
-6.  redistribute the Covered Work and derivative works under this
-    License, subject to its conditions.
-
-These permissions apply only to rights the Licensor is legally able to
-grant. No permission is implied for unrelated third-party rights.
-
-## 2A. Free redistribution and commercial-use boundaries
-
-**2A.1 Free redistribution.** You may Convey original or modified Covered
-Software and Covered Design Materials, including APKs and source code, at
-no charge, subject to Sections 3–6, 8–9, and the other applicable terms of
-this License. You must not make payment a condition of obtaining those
-copies or exercising the rights granted by this License.
-
-**2A.2 Prohibition on unauthorized resale.** Unless separately authorized
-in writing by all relevant rights holders, You must not engage in Paid
-Redistribution of Covered Software or Covered Design Materials, whether
-unmodified, modified, renamed, repackaged, or distributed through an
-intermediary. Prohibited practices include charging for downloads, APKs,
-updates, activation or licence keys, paywalled access to copies, and
-mandatory subscriptions, donations, or bundled purchases used as a
-condition of obtaining or unlocking the Covered Work. This applies also
-to selling access to covered source or editable design files. It does not
-restrict rights that applicable law makes non-waivable.
-
-**2A.3 Monetized repackaging.** You must not add advertising, paid feature
-unlocks, in-app purchases, or similar monetization to a redistributed
-Covered Software build, or use mandatory advertising or monetized download
-gates to obtain copies, without the written authorization described in
-Section 2A.2. Voluntary donations that do not affect access to copies,
-functionality, updates, or licence rights are permitted. Ordinary
-advertising in an independent website or service operated using Covered
-Software is not prohibited solely because that software is used.
-
-**2A.4 Permitted commercial use and services.** You may use Covered Works
-for personal, educational, research, government, or business purposes,
-including hosting paid websites, APIs, AI inference, and other services.
-You may charge for genuine optional support, training, customization,
-installation, maintenance, warranties, and hosting or compute resources,
-provided that fees are for the actual services and are not a disguised
-charge for copies of the Covered Work or permission to exercise the rights
-granted by this License. Where a covered copy is Conveyed in connection
-with such a service, it must be supplied at no charge and all applicable
-source and upstream-contribution obligations remain in effect.
-
-**2A.5 Genuine physical products.** You may manufacture and sell genuine
-physical products based on covered designs, including products with
-integral covered firmware or software, and charge for hardware, materials,
-manufacturing, assembly, and related services. The transaction must not
-be a device, storage medium, token purchase, or other arrangement used
-primarily to evade the restrictions on Paid Redistribution. No separate
-charge for the covered software or design files is permitted under this
-License; covered source and design materials must be made available at
-no charge in accordance with Section 3. Applicable upstream contribution
-obligations remain in effect.
-
-**2A.6 Separate commercial permission.** Relevant rights holders may
-separately grant written permission for otherwise prohibited conduct on
-terms they agree to. Upstream maintainers may grant such permission only
-for rights they own or are expressly authorized to license. A permission
-from one rights holder does not waive the rights or licence conditions of
-others. No additional commercial permission is needed for activities
-expressly permitted by this License.
-
-**2A.7 Third-party rights.** This section applies only to materials
-covered by this License and rights controlled by its Licensors. It does
-not impose restrictions on independent Third-Party Material licensed
-under other terms. The requirements of Section 6 continue to apply.
-
-## 3. Preferred Source and reproducibility
-
-When You Convey a Covered Work in source or non-source form, You must
-provide or make available its Corresponding Source in a practical,
-accessible way, at no charge, and under this License.
-
-For a physical product, Corresponding Source must include the relevant
-editable files needed to reproduce and modify the covered design.
-Depending on the product, this may include source code, firmware, CAD
-assemblies, schematics, PCB layouts, bills of materials, fabrication
-data, assembly instructions, configuration files, and test
-documentation.
-
-A rendered image, flattened PDF, screenshot, or binary-only export is
-not sufficient where the corresponding editable source exists and is
-needed to modify the Covered Work.
-
-The Corresponding Source must identify known build or manufacturing
-steps and known dependencies necessary to reproduce the covered version.
-This requirement does not oblige You to disclose unrelated confidential
-information or independent Third-Party Material that You cannot lawfully
-provide under this License. Identify each such excluded dependency, its
-applicable terms, version, lawful means of obtaining it if available,
-and the build or manufacturing steps and interfaces needed to use it,
-to the extent lawfully disclosable. Provide all covered Corresponding
-Source that You are required to license under this License. This
-exclusion cannot be used to withhold covered modifications or to
-authorise an otherwise impermissible combined distribution.
-
-## 4. Copyleft for covered derivatives
-
-When You Convey a Modification or a derivative work based on a Covered
-Work, You must license the covered derivative, as a whole to the extent
-it constitutes one derivative work under applicable law, under this
-License and provide its Corresponding Source.
-
-You must preserve existing copyright, attribution, patent, and licence
-notices, identify material changes, and state the date and nature of
-those changes where reasonably practicable.
-
-This section does not automatically relicense independent works, mere
-aggregations, or Third-Party Material. The licence and notices
-applicable to Third-Party Material must be preserved, and You must
-ensure that combining it with the Covered Work is legally permitted.
-
-## 5. Mandatory upstream contribution
-
-**5.1 Submission requirement.** When You Convey a Modification of a
-Covered Work, You must promptly submit the Modification and its
-Corresponding Source to the Upstream Project. The submission must
-contain enough information for the project to review, reproduce, test,
-and use the change, to the extent reasonably applicable to the type of
-work. Sections 5.4 and 8 govern unavailable upstream channels and
-security-sensitive submissions. Under Section 8, notify upstream
-privately where possible and defer full public submission only for the
-permitted coordinated-disclosure period.
-
-**5.2 Scope across the Technology Stack.** This obligation applies to
-covered modifications to any part of the Technology Stack, including
-software, firmware, control systems, electronic schematics, PCB layouts,
-mechanical CAD, prototype designs, manufacturing files, test procedures,
-and technical documentation.
-
-**5.3 No requirement of acceptance.** The Upstream Project is not
-required to accept, merge, endorse, or maintain a contribution. A
-contributor's compliance does not depend on acceptance.
-
-**5.4 Rejection, inactivity, or unavailability.** If the Upstream
-Project rejects a contribution, does not respond within 60 days after a
-complete submission, is abandoned, or is unavailable, You must publish
-the Modification and its Corresponding Source in a publicly accessible
-repository or archive under this License, together with a notice
-describing the submission attempt and its outcome. If the Upstream
-Project is abandoned or unavailable, publication after a documented
-reasonable attempt to submit satisfies the submission duty in Section
-5.1. If disclosure would create a credible and immediate security risk,
-Section 8 applies.
-
-**5.5 Contributor rights.** You retain the copyright and other rights
-You hold in Your Modification. By submitting it, You grant the Upstream
-Project and recipients the rights needed to use, modify, review,
-distribute, and incorporate it under this License. You must not submit
-material that You do not have the right to contribute.
-
-**5.6 Private modifications.** This draft does not purport to require
-publication of a modification that remains wholly private and is not
-conveyed or otherwise made available to another party. A rule compelling
-disclosure of every private modification would require separate legal
-analysis and could be inconsistent with the freedom to modify and use a
-work privately. Projects that want a stronger obligation must obtain
-specialist advice before adopting it.
-
-## 6. Product-wide licensing and third-party components
-
-A product may contain Covered Works and Third-Party Material with
-different licences. This License does not automatically replace or
-cancel the terms of a third-party licence.
-
-Before distributing a combined product, You must:
-
-1.  identify material Third-Party Material and its applicable licence;
-2.  comply with all applicable licence conditions;
-3.  avoid representing that the whole product is governed exclusively by
-    this License when it is not; and
-4.  where a component's terms prevent compliance with this License,
-    obtain permission, replace the component, separate it where legally
-    and technically appropriate. If independent Third-Party Material
-    qualifies for the exclusion in Sections 1.7 and 3, document the
-    limitation and provide the dependency information required by
-    Section 3. Documentation alone does not permit distribution that
-    violates a third-party licence or the remaining terms of this
-    License.
-
-A project may describe the product as "IGPL-covered" only for the
-materials actually covered by this License. The project should include a
-component and licence inventory where reasonably practicable.
-
-## 7. Patent grant
-
-Each Licensor grants You a worldwide, royalty-free, non-exclusive patent
-licence under patent claims that the Licensor owns or controls and that
-are necessarily infringed by making, using, selling, offering for sale,
-importing, or otherwise conveying that Licensor's Covered Work,
-including covered derivatives, solely for activities permitted under this
-License, including Section 2A. This patent grant does not independently
-authorize Paid Redistribution.
-
-If You initiate patent litigation alleging that a Covered Work or a
-contribution incorporated into it infringes a patent, the patent
-permissions granted to You under this section may terminate as to the
-relevant work, to the extent permitted by applicable law.
-
-No patent licence is granted for claims owned by third parties or for
-products or implementations outside the scope of the Covered Work.
-
-## 8. Security, privacy, and responsible disclosure
-
-A contributor may temporarily delay public release of a Modification
-where immediate disclosure would create a credible security or safety
-risk, such as a remotely exploitable vulnerability in a widely deployed
-system.
-
-The contributor must notify the Upstream Project through a reasonable
-private channel where one exists and provide enough information to
-enable remediation. If no safe private upstream channel exists, the
-contributor must make a reasonable documented attempt to contact
-upstream without exposing the vulnerability and may work with a
-responsible disclosure coordinator. Notwithstanding Sections 3, 5.1 and
-5.4, the contributor may defer public submission and publication of
-security-sensitive material for the reasonable coordinated-disclosure
-period. Once the risk is mitigated or that period ends, the contributor
-must fulfil the applicable submission and publication obligations under
-Sections 3 and 5, subject to lawful disclosure restrictions below.
-
-This section is not permission to conceal changes indefinitely for
-commercial advantage. It does not override legal duties concerning
-personal data, classified information, export controls, or other legally
-restricted information. Material that cannot lawfully be disclosed must
-not be published.
-
-## 9. Attribution, names, and trademarks
-
-You must preserve appropriate attribution and licence notices. You must
-clearly mark modified versions and must not imply that the original
-creator, project, or institution endorses a modified product unless it
-has expressly agreed.
-
-This License does not grant trademark rights, rights to logos, or
-permission to use certification marks, except where separately
-authorised.
-
-## 10. No warranty and limitation of liability
-
-To the maximum extent permitted by applicable law, the Covered Work is
-provided "AS IS", without warranties or conditions of any kind, express
-or implied, including warranties of merchantability, fitness for a
-particular purpose, accuracy, safety, or non-infringement.
-
-To the maximum extent permitted by applicable law, no contributor or
-rights holder is liable for any claim, damages, or other liability
-arising from the Covered Work or its use, modification, manufacture, or
-distribution, unless applicable law requires otherwise.
-
-Anyone manufacturing, integrating, or deploying a physical product
-remains responsible for applicable product-safety, electrical,
-environmental, consumer-protection, and other legal requirements. This
-License is not a safety certification.
-
-## 11. Compliance and termination
-
-Any rights granted under this License are conditional on compliance with
-its terms. If You materially violate this License, Your permissions
-terminate to the extent permitted by applicable law.
-
-Your permissions may be reinstated if the violation is cured within 30
-days after You become aware of it, or if the relevant rights holder
-expressly reinstates them. Rights holders may provide additional written
-notice or cure periods.
-
-Termination does not remove the rights of parties who received compliant
-copies or contributions from You, provided those parties continue to
-comply with this License.
-
-## 12. No additional restrictions
-
-You may not impose further legal or technical restrictions on recipients
-that prevent them from exercising the rights granted by this License in
-the Covered Work. You may charge for genuine physical products and services only as
-permitted by Section 2A. You must not charge for covered software or
-design copies, or impose other Paid Redistribution arrangements, except
-under separate written authorization as described in Section 2A.6. You
-must not remove recipients' licence rights because they paid for or
-received a physical product or service.
-
-## 13. Relationship to other licences
-
-This is a standalone source-available draft licence. Its restrictions on
-Paid Redistribution are incompatible with the Open Source Definition
-requirement of free redistribution. It is not the GNU General Public
-License, is not a version of the GNU GPL, and does not automatically
-make a work compatible with the GNU GPL, CERN Open Hardware Licence,
-Creative Commons licences, or any other licence.
-
-Compatibility must be assessed for the specific combination of works and
-the specific licence versions involved. No person or organisation should
-claim that IGPL is approved by the Free Software Foundation, the Open
-Source Initiative, MeitY, ISRO, DRDO, or the Government of India unless
-that approval has actually been granted.
-
-## 14. Governing law and interpretation
-
-This draft does not select a governing law or forum. Before adoption,
-the final licence must specify an appropriate governing-law and
-dispute-resolution framework after review by qualified counsel. The
-final text should also include a severability clause, interpretation
-rules, and any jurisdiction-specific terms needed for enforceability.
-
-## 15. How to apply this draft to a project
-
-A project considering this draft should:
-
-1.  obtain consent from the relevant rights holders for every component
-    it wants to license under IGPL;
-2.  replace this draft with a legally reviewed final text before
-    production use;
-3.  add a clear copyright and licence notice to each covered repository
-    or distribution;
-4.  identify the Upstream Project and its contribution process;
-5.  publish the Preferred Source and Corresponding Source needed to
-    reproduce the product;
-6.  maintain a third-party component and licence inventory; and
-7.  document how rejected contributions, abandoned upstream projects,
-    and security-sensitive fixes will be handled; and
-8.  identify a contact for separate commercial permission requests and
-    verify authority to grant such permission, including for contributions
-    incorporated into the project.
-
-Suggested notice for a project using this draft during discussion only:
-
-> This project is exploring the IGPL 1.0 discussion draft (1.0-draft.2),
-> a source-available licence with restrictions on Paid Redistribution. The draft is
-> experimental, is not an approved licence, and should not be relied
-> upon for production distribution. See the accompanying draft text and
-> consult qualified legal counsel before use.
+**1.1. License.** The Indian General Public License, version 1.0-draft.3, as set out in this document.
+
+**1.2. Licensor.** A person or legal entity that owns or controls relevant rights and expressly grants those rights in identified material under this License.
+
+**1.3. You.** The person or legal entity exercising rights under this License. An organisation acts through its authorised personnel, agents and representatives.
+
+**1.4. Covered Work.** Material expressly licensed under this License and modifications or derivatives of that material to the extent governed by the Licensor's rights and applicable law.
+
+**1.5. Covered Software.** Software or firmware within a Covered Work, including source, binaries, APKs, packages, container images, updates, ports and repackaged covered derivatives.
+
+**1.6. Covered Design Materials.** Covered electronic or mechanical designs, engineering documentation, manufacturing information and their editable or rendered forms and covered derivatives.
+
+**1.7. Technology Stack.** The connected covered software, firmware, electronic designs, mechanical designs, interface specifications, prototype files, test materials and manufacturing documentation implementing a product or system. This definition does not independently extend coverage to unrelated works.
+
+**1.8. Preferred Source.** The editable form ordinarily used to modify the Covered Work, including applicable human-readable code, native CAD files, schematics, PCB layouts, HDL/FPGA source, editable diagrams, parametric models, bills of materials, fabrication files, assembly instructions and test procedures.
+
+**1.9. Corresponding Source.** Preferred Source and the covered build, installation, assembly, configuration, test and manufacturing materials reasonably needed to reproduce and modify the relevant version. It excludes automatically regenerable artefacts, independent general-purpose tools and independent Third-Party Material that You have no legal right to supply under this License, subject to Sections 4 and 8.
+
+**1.10. Modification.** A change, adaptation, port, redesign, translation or improvement of a Covered Work, to the extent that the resulting material is a covered derivative under applicable law. Mere compatibility or independent implementation is not sufficient.
+
+**1.11. Convey.** To distribute, transfer, publish, supply, sell or otherwise make a copy or physical implementation of a Covered Work available to another legal person, subject to the limited internal-agency arrangement in Section 7. Remote interaction without transfer of a copy is separately addressed in Section 6.
+
+**1.12. External Hosted Service.** A service that makes a Covered Work's substantive functionality available to a person outside Your legal entity through a network, API, application, remote interface, proxy, white-label service or comparable arrangement. It includes paid and free services, whether access is public, restricted to customers or supplied to business partners. Ordinary use of a Covered Work as a development tool, or publication of independent outputs that do not expose its substantive functionality as a service, is not by itself an External Hosted Service.
+
+**1.13. Upstream Project.** The original project or a designated successor contribution channel or archive identified in the applicable licensing notice. A downstream distributor may not substitute its own repository for the designated upstream merely to evade obligations.
+
+**1.14. Upstream Contribution.** Submission of the applicable Modification and Corresponding Source with sufficient information for review, reproduction and integration, under this License.
+
+**1.15. Third-Party Material.** Independent material not owned or controlled by the applicable Licensor and not expressly available under this License.
+
+**1.16. Paid Redistribution.** Conveying Covered Software or Covered Design Materials in exchange for direct or indirect consideration, or monetising their distribution or covered functionality in a redistributed build as described in Section 3. Genuine services and physical products meeting Section 3 are excluded.
+
+**1.17. Affiliate.** An entity controlling, controlled by, or under common control with another entity. Control means the ability to direct management or policies, through ownership, agreement or otherwise. Affiliates remain separate legal persons.
+
+**1.18. Licensing Steward.** The person or entity identified by the applicable project licensing notice to administer permissions and contributions, only to the extent authorised by the relevant rights holders.
+
+## 2. Grant and acceptance
+
+### 2.1. Rights granted
+
+Subject to compliance with this License, each Licensor grants You a worldwide, royalty-free, non-exclusive licence, for the duration of the relevant rights unless terminated under Section 13, to:
+
+1. Use, study, evaluate, run and reproduce the Covered Work.
+2. Modify, adapt, translate, compile, test, assemble and manufacture covered implementations.
+3. Convey originals and covered derivatives without charge, subject to this License.
+4. Use the Covered Work commercially, operate services, and manufacture and sell genuine physical products as permitted by Section 3.
+5. Make Covered Works available through External Hosted Services, subject to Sections 4–6.
+
+### 2.2. Scope of permission
+
+The grant extends only to rights the Licensor can lawfully grant. No unrelated intellectual-property rights or rights in independent outputs, user data, trademarks or third-party assets are implied.
+
+### 2.3. Acceptance and mandatory law
+
+Exercising rights that require the Licensor's permission is conditional on compliance with the applicable terms. Where applicable law requires written acceptance, signatures or other formalities, the parties must satisfy them. Nothing restricts statutory exceptions, exhausted rights or other rights that cannot lawfully be restricted.
+
+## 3. Fair redistribution and commercial use
+
+### 3.1. Free copies and source
+
+Original and modified Covered Software and Covered Design Materials may be conveyed at no charge. Access to the covered copies, corresponding updates, Corresponding Source and the licence rights granted here must not be conditional on payment.
+
+### 3.2. Prohibition on Paid Redistribution
+
+Without separate written permission under Section 9, You must not engage in Paid Redistribution, including charging for APKs, binaries, source, design files, downloads, updates, access keys or activation. This applies to renamed, repackaged, white-labelled and modified covered copies and distribution through an intermediary.
+
+### 3.3. Indirect monetisation and anti-circumvention
+
+You must not disguise a charge for covered copies or covered licence rights as a mandatory donation, membership, subscription, purchase of credits, paid account, activation charge, bundled purchase, token transaction, referral payment or compulsory advertising gate.
+
+Adding advertising, paid feature unlocks, in-app purchases or equivalent monetisation to a redistributed covered build requires separate permission. Voluntary donations that do not affect access, functionality, updates or rights are permitted.
+
+You must not arrange through an Affiliate, agent, reseller, subcontractor, marketplace or other intermediary a transaction that would be prohibited if performed directly by You. The substance of the transaction, not its label, determines whether it is Paid Redistribution. This does not prohibit independent advertising on a genuine service or ordinary revenue earned using Covered Works.
+
+### 3.4. Permitted commercial services
+
+You may charge for actual hosting, AI inference, compute resources, training, support, installation, maintenance, custom development and warranties. These charges must not be disguised payments for covered copies or licence rights. Where copies are conveyed, they must be supplied at no charge; where a modified External Hosted Service is operated, Sections 4–6 apply.
+
+A genuine service may charge for its service access. It need not provide free compute resources, hosting, customer accounts or access to independently owned service data. It must nevertheless make the required Corresponding Source available without charge and without requiring purchase of the service.
+
+### 3.5. Genuine physical products
+
+You may manufacture and sell or lease genuine hardware products, including products containing integral covered firmware or software. Charges may reflect hardware, materials, manufacturing, assembly and genuine services, but may not be a separate charge for covered software or design copies.
+
+A device, storage medium, token or bundle used primarily to evade the restrictions is not a permitted physical-product transaction. Covered Corresponding Source and applicable upstream contributions remain mandatory upon conveyance.
+
+### 3.6. No extra restrictions on recipients
+
+You may not use an EULA, NDA, DRM, platform requirement, contract or other mechanism to prevent recipients from exercising the rights granted in covered copies, except to the limited extent expressly permitted by Sections 7 and 11. Where a distribution platform prevents compliance, use a lawful compliant distribution method or obtain separate written permission.
+
+## 4. Corresponding Source and reproducibility
+
+### 4.1. Disclosure events and access
+
+When You Convey a Covered Work, or operate a modified External Hosted Service under Section 6, provide the complete version-specific Corresponding Source under this License, without charge and in a practical, accessible manner.
+
+For a conveyed work, accompany it with the source or a prominent direct link to the source. For a modified External Hosted Service, provide the public source location required by Section 6. Source must correspond to the actual supplied or deployed version, not merely to an earlier upstream version.
+
+### 4.2. Editable materials and build information
+
+Provide applicable editable code and design files, dependency versions, build and deployment scripts, configuration templates, installation instructions, relevant interface specifications, bills of materials, fabrication and assembly instructions, and test procedures needed to reproduce and modify the covered version.
+
+A screenshot, flattened PDF, rendered design, obfuscated substitute or binary-only export is not sufficient where editable source is required. Do not withhold covered modifications by placing them in a nominally separate module or repository.
+
+### 4.3. Installation and technical barriers
+
+Where You convey a physical product or software package, provide the information under Your control reasonably necessary to build and install a modified covered version on that product or a suitable equivalent environment. Do not impose an avoidable technical restriction solely to defeat the recipient's rights.
+
+This does not require disclosure of production signing private keys, credentials, personal data, or bypassing legally required safety or security controls. Where practical, document a secure alternative such as user-controlled signing, authorised development mode or equivalent test environment. No duty to provide warranty or paid support for modified versions is implied.
+
+### 4.4. Excluded dependencies and sensitive information
+
+Identify independent excluded dependencies, their versions, licences, lawful acquisition methods where available, and the build or manufacturing steps and interfaces required to use them, to the extent lawfully disclosable.
+
+Do not disclose secrets, unrelated confidential information, personal data or material that cannot lawfully be disclosed. Use safe configuration templates and synthetic test data where appropriate. Neither confidentiality labels nor missing permissions excuse withholding covered modifications. If compliance cannot be achieved lawfully, cease the triggering activity or obtain appropriate permission.
+
+### 4.5. Retention and version identification
+
+Maintain source access for as long as You convey or operate the relevant version and for at least three years following Your last such activity, or satisfy this requirement by providing a complete source copy with each conveyed version and ensuring an equivalent durable public archive for externally hosted versions. Keep version identifiers and source links accurate. Section 11 governs temporary security-sensitive exceptions.
+
+## 5. Reciprocity and upstream contribution
+
+### 5.1. Same-licence reciprocity
+
+When You Convey a Modification or operate it through an External Hosted Service, license the covered derivative as a whole under this License, to the extent it constitutes a derivative under applicable law, and provide its Corresponding Source under Section 4. This does not automatically relicense independent works or mere aggregations.
+
+### 5.2. Mandatory upstream submission
+
+Submit covered modifications and Corresponding Source to the designated Upstream Project no later than 30 calendar days after the first conveyance or external service deployment of each modified version. Source availability under Sections 4 and 6 is required at the time of the triggering activity; the submission period is not a source-disclosure grace period.
+
+Provide a change summary, affected version, editable changes, build or manufacturing instructions and relevant tests reasonably needed to reproduce and review the improvement. A pull request, patch or other designated contribution format is acceptable. Repeated changes must be submitted for each materially distinct distributed or deployed version. This applies across the covered Technology Stack.
+
+### 5.3. Acceptance is not required
+
+The Upstream Project need not accept, merge, endorse or maintain contributions. The duty is to make a complete good-faith submission, not to obtain approval. Rejection does not prevent compliant independent forks.
+
+### 5.4. Unavailable or inactive upstream
+
+If upstream is abandoned or unavailable, a documented reasonable submission attempt followed by publication in an accessible public archive under this License within the Section 5.2 deadline satisfies the submission duty.
+
+If upstream rejects a submission or fails to respond within 60 days, publish or maintain the submitted materials in an accessible public archive and document the submission outcome. Do not delay the independent source-availability duty while awaiting a response. Section 11 governs responsible disclosure.
+
+### 5.5. Private modifications
+
+Modifications that remain within Your legal entity, are not conveyed and are not used to operate an External Hosted Service are exempt from Sections 4–6 until a triggering event occurs. Section 7 provides a narrow exception for agents working solely on Your behalf.
+
+## 6. Hosted services and remote interaction
+
+### 6.1. Network reciprocity
+
+If You operate a modified Covered Work to provide an External Hosted Service, You must make the actual deployed version's Corresponding Source available under this License, free of charge, from the time the service becomes available, and submit covered changes upstream under Section 5.
+
+This applies whether the service is paid or free, public or private to external customers, and whether functionality is provided directly or through wrappers, APIs, proxies, hosted containers, white-label interfaces or intermediaries. Neither the absence of an APK transfer nor describing the arrangement as hosting excuses these obligations.
+
+### 6.2. Source access for service users
+
+Provide a clear, reasonably discoverable source link to external users, such as in the interface, documentation or API metadata, and maintain the Corresponding Source in a publicly accessible archive without a paid account, restrictive NDA or requirement to purchase the service.
+
+If the unmodified version is used, identify its version and upstream source where the service offers the Covered Work's substantive functionality. No new upstream contribution is required for an unmodified copy.
+
+### 6.3. Boundaries
+
+These obligations apply only to covered modifications and materials needed to reproduce the covered portion. They do not require disclosure of customer prompts, private datasets, independent models, independent services, credentials, or unrelated business software merely because they interact with the Covered Work.
+
+They do not require free service access, disclosure of all infrastructure, or publication of independently created outputs unless those outputs themselves contain covered material subject to this License.
+
+## 7. Organisations, contractors and successors
+
+### 7.1. Separate legal entities
+
+Transfers to Affiliates, subsidiaries, franchisees, joint ventures, resellers and external contractors constitute conveyance where they receive covered copies, except for the narrowly defined agency arrangement below. An external service provided to an Affiliate is subject to Section 6 on the same basis as any other external service.
+
+Employee use solely on behalf of the same legal entity is internal use.
+
+### 7.2. Limited internal-agency arrangement
+
+You may provide covered copies to an agent or contractor solely to modify, test or operate them on Your behalf and under Your direction, without treating that arrangement alone as a disclosure trigger, provided applicable law permits this treatment and the written arrangement:
+
+1. Limits the copies and modifications to work exclusively on Your behalf.
+2. Prohibits independent use, reuse for other customers and onward distribution outside that arrangement.
+3. Requires return or deletion of working copies when the engagement ends, subject to lawful retention and compliance records.
+4. Ensures You obtain sufficient rights in the resulting modifications to fulfil this License if a disclosure event occurs.
+
+You remain responsible for compliance within the arrangement. This exception does not exempt external customer services or delivery of copies for independent use, and cannot be used to shift a commercial distribution operation to an agent.
+
+### 7.3. Corporate restructuring and transfers
+
+A share acquisition alone does not require disclosure if no covered copies are conveyed and no new external service is operated. An asset transfer, merger, outsourcing or change in operational entity involving conveyance or external operation triggers the applicable obligations unless the narrow agency exception applies.
+
+A successor exercising rights under this License must comply with its terms. Transfer or restructuring does not extinguish accrued obligations or recipients' existing rights. This License does not itself impose liability on unrelated persons who have not assumed or exercised covered rights.
+
+## 8. Third-party materials and independent works
+
+Before conveying or externally deploying a combined work, identify material third-party components and applicable licences, preserve required notices, and ensure all terms are compatible for the specific combination.
+
+No provision automatically relicenses independent dependencies, model weights, tools, mere aggregations or independently created works. If independent Third-Party Material cannot be supplied under this License, follow Section 4.4. This exclusion does not excuse missing covered source or authorise an otherwise prohibited combination.
+
+If terms conflict, obtain permission, replace or lawfully separate the incompatible component, or refrain from the conflicting activity. Documentation alone is not a permission.
+
+## 9. Contributor rights and commercial permissions
+
+### 9.1. Inbound rights and provenance
+
+Contributors retain ownership of their contributions unless they separately assign rights in a valid written agreement. By making an Upstream Contribution, they must grant the rights necessary for its use, modification, reproduction and distribution under this License and confirm that they have authority to do so.
+
+A contributor acting for an employer or another owner must obtain the relevant authorisation. Identify third-party material and preserve applicable notices. Do not submit material that You cannot lawfully contribute.
+
+### 9.2. Separate commercial licences
+
+Only the applicable rights holders or their expressly authorised Licensing Steward may grant written permission for otherwise prohibited activities, including Paid Redistribution, under separately agreed conditions. Permission from one rights holder does not override another's rights.
+
+A separate commercial agreement must identify the material, authorised rights, parties, territory, duration and agreed consideration or royalty terms as applicable. It must satisfy the formalities required by governing law. An ordinary upstream submission does not automatically authorise proprietary relicensing.
+
+### 9.3. Contributor licensing agreements
+
+A project may require an affirmative, separately documented contributor licence agreement before accepting changes into a commercially licensable upstream branch. Such an agreement may grant the designated steward non-exclusive rights to offer that contribution under other licences, including paid licences, while leaving the contributor's ownership intact.
+
+The agreement must identify the contribution and rights granted, territory, duration, consideration and other applicable terms, and be accepted by the rights holder or authorised representative. A commit, fork or silence does not by itself establish this additional permission.
+
+The project must not represent that it can commercially relicense contributions for which it lacks the required grant. Declining a separate agreement does not excuse Section 5 submission, and does not prevent compliance through the rejection or archive mechanism. Existing contributions cannot be retroactively relicensed without authority.
+
+### 9.4. Steward accountability
+
+The steward should maintain a record of rights-holder grants and permissions, and may only delegate licensing authority within the scope of those grants. No separate fee is required for activities already permitted by this License.
+
+## 10. Patent rights
+
+Each Licensor grants a worldwide, royalty-free, non-exclusive patent licence under claims it owns or controls that are necessarily infringed by making, using, importing, selling or conveying its Covered Work or covered derivatives, only for activities permitted by this License.
+
+If You initiate patent litigation alleging that a Covered Work or an incorporated contribution infringes a patent, the relevant patent grant may terminate to the extent permitted by law. No patent licence is granted for unrelated implementations, claims controlled by third parties or prohibited Paid Redistribution.
+
+You must not knowingly impose a discriminatory patent arrangement that prevents recipients from exercising rights granted in covered copies. If an unavoidable patent obligation conflicts with this License, obtain permission or cease the conflicting activity.
+
+## 11. Security, privacy and lawful disclosure
+
+### 11.1. Coordinated disclosure exception
+
+Where immediate public release of a Modification would create a credible security or safety risk, You may temporarily defer the affected portions of public source disclosure and upstream submission. Disclose unaffected materials normally.
+
+Notify upstream through a safe private channel as soon as reasonably practicable. If none exists, document reasonable attempts without exposing the vulnerability and, where practical, engage an independent responsible-disclosure coordinator.
+
+### 11.2. Time limits and safeguards
+
+Document the justification, affected version and remediation plan. The deferral ends when the risk is mitigated or 90 calendar days after discovery or the triggering disclosure event, whichever occurs first after the deferral begins. Where continuing disclosure risk genuinely warrants more time, document a specific extension with upstream or an independent coordinator, review it every 30 days, and end it as soon as safe. Indefinite commercial secrecy is not permitted.
+
+Once the exception ends, publish and submit the deferred materials promptly, no later than 30 calendar days after the end of the exception. Where disclosure is prohibited by law, follow Section 4.4; cease the triggering activity if lawful compliance is impossible.
+
+### 11.3. Privacy and confidential material
+
+Nothing requires unlawful disclosure of personal data, classified information, export-controlled material or third-party secrets. Redact only what is legally necessary, provide safe substitutes where possible, and do not use confidentiality to evade covered-source obligations. Do not publish credentials or operational private keys.
+
+## 12. Attribution, trademarks and recipient rights
+
+Preserve appropriate copyright, patent, attribution and licence notices. Include this License with covered copies, identify material changes and the version and date of those changes, and conspicuously label unofficial modified builds and products.
+
+Provide a reasonably discoverable notice or source link in the interface, package documentation or product materials, as appropriate. Do not imply official endorsement or use protected names, logos, trademarks or certification marks without permission, except for accurate attribution or other lawful use.
+
+Recipients obtain the applicable licence rights directly from the relevant Licensors. No distribution agreement may remove those rights. Lawfully obtained rights under an independent third-party licence remain unaffected.
+
+## 13. Compliance, termination and remedies
+
+### 13.1. Compliance records
+
+Persons and organisations engaging in conveyance, external operation or commercial distribution must retain reasonably sufficient version, source, submission and relevant permission records for the applicable Section 4.5 period. On a specific, reasonable written compliance request from a relevant rights holder, provide evidence necessary to demonstrate compliance within 30 days, subject to lawful confidentiality and privacy safeguards.
+
+This is not an unrestricted audit right, a right to obtain customer data or a duty to expose unrelated business records. Additional audit access requires separate agreement or lawful process.
+
+### 13.2. Termination and cure
+
+Material violation terminates the relevant granted permissions to the extent permitted by law. On discovering a violation or receiving a reasonably specific notice, promptly stop the non-compliant activity and remedy it, including making required source and contributions available.
+
+For a first material violation, permissions may be reinstated upon full cure within 30 days of awareness or notice, whichever is earlier, to the extent the relevant rights holder has not lawfully provided otherwise. Repeated or deliberate violations require express reinstatement by the affected rights holder. A cure does not waive accrued claims unless agreed.
+
+### 13.3. Remedies and downstream rights
+
+Relevant rights holders may seek remedies available under applicable law, including injunctions, damages and other lawful relief. No automatic penalty, ownership transfer, retroactive commercial fee or guaranteed remedy is created by this clause.
+
+Termination does not extinguish the rights of compliant downstream recipients. Accrued obligations, source-retention duties to the extent enforceable, disclaimers and dispute provisions survive termination as applicable.
+
+## 14. Warranty, liability and product safety
+
+**TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COVERED WORK IS PROVIDED AS IS, WITHOUT EXPRESS OR IMPLIED WARRANTIES OR CONDITIONS, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, SAFETY OR NON-INFRINGEMENT.**
+
+**TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NO LICENSOR OR CONTRIBUTOR IS LIABLE FOR DAMAGES OR OTHER LIABILITY ARISING FROM THE USE, MODIFICATION, MANUFACTURE, DISTRIBUTION OR DEPLOYMENT OF THE COVERED WORK, EXCEPT WHERE LIABILITY CANNOT LAWFULLY BE EXCLUDED OR HAS BEEN SEPARATELY ASSUMED.**
+
+Manufacturers, integrators and operators remain responsible for applicable product safety, electrical, environmental, consumer protection, privacy and other legal requirements. This License is not a safety certification or warranty of suitability.
+
+## 15. Governing law and interpretation
+
+### 15.1. Governing law and forum
+
+The proposed governing law is the law of India, without displacing mandatory applicable protections or intellectual-property rules in other jurisdictions. Disputes may be brought in courts of competent jurisdiction in India; a court in Kolkata, West Bengal, is preferred only where it independently has jurisdiction and the choice is lawful. Nothing prevents seeking urgent relief or enforcing rights in another competent forum where permitted.
+
+The parties should attempt good-faith resolution when practical, but no negotiation period prevents urgent relief or compliance with statutory limitation periods. No mandatory arbitration is imposed.
+
+### 15.2. Severability and construction
+
+If a provision is held unenforceable, the remaining provisions continue to the extent permitted by law. A competent authority may limit the invalid provision only to the extent lawfully permitted. If a restriction central to the grant cannot be lawfully applied, severability does not automatically create a broader grant; seek a lawful determination or separate permission.
+
+Headings are for navigation. Express exceptions control only within their stated scope. No failure to enforce a right constitutes permanent waiver. This License does not restrict statutory rights that cannot lawfully be waived.
+
+### 15.3. Relationship to other licences
+
+IGPL is a standalone source-available proposal and its Paid Redistribution restrictions are inconsistent with the OSI Open Source Definition. It is not GNU GPL, AGPL, CERN OHL or a Creative Commons licence. Compatibility must be assessed for each combination and version. No government, institutional or standards-body approval is claimed.
+
+## 16. Adoption and versioning
+
+### 16.1. Rights-holder adoption checklist
+
+Before adopting any final IGPL text:
+
+1. Obtain qualified legal review of the complete text, scope, jurisdiction, disclosure conditions, formalities, enforceability and compatibility.
+2. Identify the covered material, rights holders, adopted version, designated upstream and commercial-permission contact in a clear written licensing notice.
+3. Obtain all required rights-holder consents, including employer permissions where relevant.
+4. Maintain a third-party licence and dependency inventory and publish the required reproducible source.
+5. Establish private vulnerability reporting and contribution channels.
+6. If offering separate commercial licences, maintain affirmative written contributor permissions under Section 9.
+7. Provide the applicable licence with distributions and an accessible source location.
+
+### 16.2. Version-specific grant
+
+A grant under a specified version does not automatically extend to later versions. A revised draft or future final text does not retroactively change existing valid grants or contributors' rights. Relicensing requires the relevant authority.
+
+### 16.3. Discussion-only notice
+
+For projects considering this draft, use the following notice until a legally reviewed text is expressly adopted:
+
+> This project is exploring the Indian General Public License (IGPL) 1.0, version 1.0-draft.3, an experimental source-available licensing proposal. Publication of this discussion draft is not a final production licence grant. Consult qualified counsel and obtain all necessary rights-holder permissions before adoption or production distribution.
+
+---
+
+*End of IGPL 1.0 — Draft 3.*
