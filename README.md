@@ -7,7 +7,7 @@
   <a href="https://github.com/Sumon-Kayal/pocketnode/releases"><img alt="GitHub releases" src="https://img.shields.io/github/v/release/Sumon-Kayal/pocketnode?include_prereleases"></a>
   <img alt="Android 9–16" src="https://img.shields.io/badge/Android-9%E2%80%9316-3DDC84">
   <img alt="Development status: alpha" src="https://img.shields.io/badge/status-alpha-orange">
-  <a href="IGPL1.0%20Licence.md"><img alt="Proposed licence: IGPL 1.0 draft" src="https://img.shields.io/badge/licence-IGPL%201.0%20draft-blue"></a>
+  <a href="LICENSE.md"><img alt="Proposed licence: IGPL 1.0 draft" src="https://img.shields.io/badge/licence-IGPL%201.0%20draft-blue"></a>
 </p>
 
 <p align="center">
@@ -185,7 +185,7 @@ Please include the affected Android version, device architecture, reproduction s
 
 ## Licence
 
-PocketNode is exploring the **Indian General Public License (IGPL) 1.0 discussion draft**, version 1.0-draft.4. See [IGPL1.0 Licence.md](IGPL1.0%20Licence.md).
+PocketNode is exploring the **Indian General Public License (IGPL) 1.0 discussion draft**, version 1.0-draft.4. See [LICENSE.md](LICENSE.md).
 
 The proposed terms permit commercial use, genuine paid hosting and physical products, prohibit unauthorised paid redistribution of covered APKs and source, and require free Corresponding Source and upstream submission for conveyed modifications and modified external hosted services, including covered production backends operated through intermediaries. Purely internal modifications remain exempt, subject to the corporate and contractor boundaries in the draft. Upstream acceptance is not required. Separate commercial permissions require authority from the relevant rights holders; an ordinary contribution does not grant proprietary relicensing rights.
 
