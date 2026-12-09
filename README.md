@@ -1,42 +1,200 @@
-# PocketNode — 0.1.0-alpha01
+<h1 align="center">PocketNode</h1>
+<p align="center"><strong>Install. Configure. Deploy. Compute.</strong></p>
+<p align="center">Turn your Android device into a portable server and, in future versions, an AI computing node.</p>
 
-A standalone Android server and future AI node. Android 9–16 (API 28–36), ARM64 and x86_64. No root, Termux or Shizuku.
+<p align="center">
+  <a href="https://github.com/Sumon-Kayal/pocketnode/actions/workflows/build.yml"><img alt="Android CI" src="https://github.com/Sumon-Kayal/pocketnode/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/Sumon-Kayal/pocketnode/releases"><img alt="GitHub releases" src="https://img.shields.io/github/v/release/Sumon-Kayal/pocketnode?include_prereleases"></a>
+  <img alt="Android 9–16" src="https://img.shields.io/badge/Android-9%E2%80%9316-3DDC84">
+  <img alt="Development status: alpha" src="https://img.shields.io/badge/status-alpha-orange">
+  <a href="IGPL1.0%20Licence.md"><img alt="Proposed licence: IGPL 1.0 draft" src="https://img.shields.io/badge/licence-IGPL%201.0%20draft-blue"></a>
+</p>
 
-## Implemented in this source drop
+<p align="center">
+  <a href="https://github.com/Sumon-Kayal/pocketnode/releases">Releases</a> ·
+  <a href="https://github.com/Sumon-Kayal/pocketnode/issues">Report a bug</a> ·
+  <a href="https://github.com/Sumon-Kayal/pocketnode/pulls">Contribute</a>
+</p>
 
-- Kotlin / Jetpack Compose / Material 3 with five navigation destinations, system/light/dark themes, Android 12+ dynamic colors and navigation rail on wide displays.
-- Mandatory system battery optimization exemption before entering the dashboard, app-specific workspace initialization, foreground hosting service, stop notification action and partial wake lock.
-- Embedded CPython via Chaquopy; real static HTTP GET/HEAD serving on IPv4 loopback, configurable port (1999 default), no directory listing, path confinement, connection limit and host validation. No execution of imported scripts yet.
-- File import through Android's document picker, flat website directory, 100 MiB per-file limit, replace existing file by name. Only the designated projects/www directory is served. Other workspace folders are not served.
-- Device-wide RAM usage, battery temperature, free storage and service uptime. No fabricated CPU metrics.
-- GitHub Actions debug APK build and lint, plus host Python tests.
+> [!NOTE]
+> PocketNode is in early alpha development (0.1.0-alpha01). The current implementation provides a local static Python HTTP server. Native web servers, public tunnels, AI inference and clustering are planned, not operational.
 
-## Build
+## Overview
 
-Use JDK 17, Python 3.13, Android SDK platform 36 and Gradle 8.13. Open the folder in Android Studio with a compatible AGP version or run `gradle :app:assembleDebug`. A Gradle wrapper is not bundled: generate it with `gradle wrapper --gradle-version 8.13` and commit the wrapper files. The CI workflow provisions Gradle directly. Install the generated debug APK on a compatible ARM64 or x86_64 device. No release signing keys are included.
+PocketNode is a standalone Android application for self-hosting and repurposing unused smartphones as lightweight edge devices. Its goal is to provide an accessible, graphical alternative to manually configuring a server environment.
 
-## Try it
+No root, Termux or Shizuku is required. The application manages its own runtime and app-specific workspace.
 
-1. Grant battery exemption using the Android system dialog; optionally grant notification permission under Settings (Android 13+).
-2. Start Python from Home or Servers.
-3. Go to Network and open `http://127.0.0.1:1999/` in a browser.
-4. Import a trusted HTML or asset file in Files. An imported index.html replaces the sample page.
-5. Stop the service from the app or its notification.
+## Features
 
-Storage: `getExternalFilesDir(null)`, normally `/storage/emulated/0/Android/data/com.pocketnode.app/files/`. The Python runtime itself uses Android-supported packaged libraries and internal runtime extraction. Android removes app-specific data on uninstall. This is not a separate security sandbox per project.
+- Embedded CPython through Chaquopy, serving static files over HTTP on IPv4 loopback.
+- Material 3 interface with Home, Servers, AI, Network and Files destinations, adaptive navigation, light/dark/system themes and dynamic colours on Android 12+.
+- Foreground service, persistent stop notification, partial CPU wake lock and mandatory battery optimization exemption.
+- Configurable non-privileged server port, defaulting to 1999.
+- Static website file import through Android's system document picker, with a 100 MiB limit per file.
+- App-specific storage, RAM usage, battery temperature, free storage and service uptime.
+- Restricted document root, traversal and symlink escape checks, host validation, bounded concurrent connections and disabled directory listings.
 
-## Verification and limitations
+## Requirements
 
-Host Python tests: `python -m unittest discover -s tests -v`. Android SDK and Gradle are unavailable in the authoring environment, so the APK has not been compiled or device-tested. The workflow has not yet run. The UI labels incomplete features as planned. No public/LAN access, arbitrary Python script execution, NGINX, Caddy, cloudflared, llama.cpp, boot/crash recovery, thermal shutdown, signed releases, widgets or distributed computing are implemented. Localhost is accessible to other apps on the phone; do not host secrets. Only import trusted static files. Android can stop services despite exemptions; a wake lock increases power consumption. Android 9/10 external app-specific files have weaker access protection than newer Android versions. No secrets should be stored there. An EOL OS is not secured by this app.
+| Component | Requirement |
+| --- | --- |
+| Android | 9–16 (API 28–36; compatibility target, not yet device-certified) |
+| CPU architecture | ARM64 (arm64-v8a) or x86_64 |
+| Package | com.pocketnode.app |
+| UI | Jetpack Compose / Material 3 |
+| Runtime | Python 3.13 |
+| Root / Termux / Shizuku | Not required |
 
-The app name and package are provisional.
+## Download and installation
 
-## Licensing (discussion draft)
+Test APKs will be available from [GitHub Actions](https://github.com/Sumon-Kayal/pocketnode/actions) and, when approved for publication, [GitHub Releases](https://github.com/Sumon-Kayal/pocketnode/releases).
 
-PocketNode is exploring the **Indian General Public License (IGPL) 1.0 discussion draft**, version `1.0-draft.2`. See [IGPL1.0 Licence.md](IGPL1.0%20Licence.md) for the revised proposed text.
+1. Download the APK from an approved test release or workflow artifact.
+2. Verify the APK checksum against the included SHA256SUMS.txt.
+3. Allow installation from the selected source in Android settings, then install the APK.
+4. Grant the required battery optimization exemption during setup. On Android 13+, allow notifications for visible hosting controls.
 
-This draft is experimental, is not an approved or legally reviewed licence, and should not be relied upon for production distribution. A legally reviewed final licence and dependency compatibility review are required before public releases. This notice does not grant a final production licence.
+Test APKs are signed with an Android debug certificate and are debuggable. They are not production builds. Different signing keys prevent in-place updates; back up app-specific data before uninstalling. Uninstalling deletes the workspace.
 
-Under the proposed terms, commercial use and genuine paid hosting and support services are permitted, but resale or monetized redistribution of original or modified APKs and covered source requires separate written authorization from the relevant rights holders. Corresponding source must be made available at no charge upon conveyance, and distributed modifications must be submitted to the upstream project. The proposed licence is source-available, not OSI-approved open source. Wholly private modifications are exempt from the contribution requirement. Upstream acceptance is not required. The official upstream repository and contribution channel must be designated before final adoption.
+## Getting started
 
-Third-party components retain their own licences; the proposed IGPL applies only to material expressly covered by its rights holders.
+1. Open PocketNode and finish setup.
+2. Open Home or Servers and start Python HTTP.
+3. Open Network and select **Open website**, or navigate to http://127.0.0.1:1999/ in a browser.
+4. Open Files and import trusted website files into projects/www. An imported index.html replaces the sample page; existing files with matching names are replaced.
+5. Stop the server from the application or its foreground notification.
+
+## Storage
+
+Project data uses Android's app-specific external files directory, normally:
+
+~~~text
+/storage/emulated/0/Android/data/com.pocketnode.app/files/
+├── projects/
+│   └── www/        # HTTP document root
+├── models/
+├── config/
+├── databases/
+├── logs/
+├── backups/
+└── temp/
+~~~
+
+Only projects/www is served by the current HTTP engine. Other directories are not served. Android manages the runtime separately through packaged libraries and internal extraction. These folders do not constitute independent project security sandboxes.
+
+## Architecture
+
+~~~text
+Jetpack Compose UI
+        |
+Android foreground service
+        |
+Embedded CPython (Chaquopy)
+        |
+Loopback HTTP server :1999
+        |
+App-specific website workspace
+~~~
+
+## Build from source
+
+Prerequisites: JDK 17, Android SDK platform 36, Android Build Tools 35.0.0, Gradle 8.13 and Python 3.13.
+
+~~~bash
+git clone https://github.com/Sumon-Kayal/pocketnode.git
+cd pocketnode
+
+python -m unittest discover -s tests -v
+gradle --no-daemon :app:assembleDebug :app:lintDebug
+~~~
+
+The debug APK is generated at:
+
+~~~text
+app/build/outputs/apk/debug/app-debug.apk
+~~~
+
+Alternatively, open the project in Android Studio with a compatible Android Gradle Plugin. A Gradle wrapper is not currently committed; generate one locally with gradle wrapper --gradle-version 8.13 if needed.
+
+## Continuous integration and test releases
+
+| Workflow | Trigger | Purpose |
+| --- | --- | --- |
+| [Android CI](.github/workflows/build.yml) | Push, pull request, manual | Python tests, Android lint, debug APK artifact |
+| [Test Release](.github/workflows/test-release.yml) | Manual | Tests, lint, debug signing, signature verification, checksum, optional draft prerelease |
+
+After the test-release workflow is present on the default branch:
+
+1. Open **Actions → Test Release → Run workflow**.
+2. Select the branch or tag you want to test.
+3. Leave **create_prerelease** unchecked to produce a downloadable artifact only, or enable it to create a draft GitHub prerelease for review.
+4. Download the artifact containing the APK, SHA256SUMS.txt and signature.txt. Artifacts expire after seven days.
+
+The workflow uses Android's standard debug signing configuration. Without a configured key secret, a new runner may generate a different debug certificate. For consistent test updates, create a dedicated debug-only keystore locally:
+
+~~~bash
+keytool -genkeypair -keystore pocketnode-debug.keystore -storetype JKS \
+  -storepass android -keypass android -alias androiddebugkey \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -dname 'CN=Android Debug,O=Android,C=US'
+
+base64 -w 0 pocketnode-debug.keystore
+~~~
+
+On systems where base64 does not support -w 0, use base64 < pocketnode-debug.keystore | tr -d '\n'. Add the resulting value to **Settings → Secrets and variables → Actions → New repository secret** as POCKETNODE_DEBUG_KEYSTORE_BASE64. Keep the original keystore backed up privately. Never commit it, print the secret in CI, or reuse a production signing key for testing.
+
+Test releases use unique run-specific tags and target the exact built revision. They remain drafts until a maintainer reviews and publishes them.
+
+## Roadmap
+
+| Capability | Status |
+| --- | --- |
+| Material 3 UI and app-specific workspace | Implemented, device testing pending |
+| Local static Python HTTP server | Implemented, device testing pending |
+| Arbitrary Python application execution | Planned |
+| LAN access and Cloudflare Tunnel | Planned |
+| NGINX and Caddy | Planned |
+| llama.cpp and local model management | Planned |
+| OpenAI-compatible inference API | Planned |
+| Multi-device computing and AI clusters | Planned |
+| Boot recovery, crash recovery and thermal protection | Planned |
+| Quick Settings tile, widgets and release updater | Planned |
+
+## Security and limitations
+
+- Localhost is not an authentication boundary: other applications on the device can access the server. Never host sensitive information without appropriate protection.
+- Import only trusted static files. The current runtime does not execute imported Python scripts.
+- Battery exemption and foreground hosting reduce interruptions but do not guarantee uptime. Wake locks increase power consumption.
+- App-specific external storage on older Android versions has weaker access protection; keep credentials out of the workspace.
+- Unsupported Android devices remain exposed to operating-system vulnerabilities. Do not expose them publicly solely because PocketNode is installed.
+- Android compilation, lint and physical-device compatibility must be verified in CI and on target devices; no successful build is claimed here.
+
+Report suspected security vulnerabilities privately to the maintainer using an available private reporting channel. Do not post exploit details in public issues before coordinated disclosure.
+
+## Contributing
+
+Contributions, bug reports and reproducible test results are welcome.
+
+1. Fork the repository and create a focused branch.
+2. Make minimal, documented changes and add relevant tests.
+3. Run the Python tests and Android build/lint checks.
+4. Open a pull request against the upstream repository.
+
+Please include the affected Android version, device architecture, reproduction steps and relevant logs (with credentials removed).
+
+## Licence
+
+PocketNode is exploring the **Indian General Public License (IGPL) 1.0 discussion draft**, version 1.0-draft.2. See [IGPL1.0 Licence.md](IGPL1.0%20Licence.md).
+
+The proposed terms permit commercial use and genuine paid hosting or support services, prohibit unauthorized paid redistribution of covered APKs and source, require corresponding source availability at no charge upon conveyance, and require upstream submission of distributed modifications. Private modifications are exempt; upstream acceptance is not required.
+
+IGPL is an experimental source-available draft, not an OSI-approved or legally reviewed licence. A final reviewed text, rights-holder consent and third-party compatibility audit are required before production adoption or public release. This README does not grant a final production licence. Third-party components retain their respective licences.
+
+## Acknowledgements
+
+PocketNode is built with Android, Kotlin, Jetpack Compose, Material 3 and Chaquopy/Python. Thanks to the maintainers of the libraries and tools that make Android development possible.
+
+---
+
+<p align="center">Give old Android hardware a new purpose.</p>
